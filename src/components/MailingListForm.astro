@@ -1,0 +1,26 @@
+---
+// No props needed
+---
+
+<!-- TODO: Replace USERNAME with your Buttondown username -->
+<form
+  action="https://buttondown.email/api/emails/embed-subscribe/USERNAME"
+  method="POST"
+  target="_blank"
+  class="flex flex-col sm:flex-row gap-3 mt-4"
+>
+  <input type="hidden" name="tag" value="website" />
+  <input
+    type="email"
+    name="email"
+    required
+    placeholder="your@email.com"
+    class="border border-white/30 bg-black text-white p-3 flex-1 placeholder-white/40 focus:outline-none focus:border-[#F48847]"
+  />
+  <button
+    type="submit"
+    class="text-[#F48847] border border-[#F48847] px-8 py-3 font-medium tracking-wide hover:bg-[#F48847] hover:text-black transition-colors"
+  >
+    Subscribe
+  </button>
+</form>

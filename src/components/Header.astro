@@ -1,0 +1,84 @@
+---
+interface Props {
+  dark?: boolean;
+}
+const { dark = false } = Astro.props;
+
+const bgClass = dark ? 'bg-black' : 'bg-white';
+const textClass = dark ? 'text-white' : 'text-black';
+const borderClass = dark ? 'border-b border-white/10' : 'border-b border-black/10';
+const hoverClass = dark ? 'hover:text-accent' : 'hover:text-accent';
+---
+
+<header class={`sticky top-0 z-50 ${bgClass} ${borderClass}`}>
+  <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- Site title / logo -->
+    <a
+      href="/"
+      class={`${textClass} uppercase tracking-widest font-medium text-sm leading-tight max-w-[200px] sm:max-w-none ${hoverClass} transition-colors`}
+    >
+      MATTY HUTSON:<br class="sm:hidden" /> MUSICAL COMEDIAN
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-6">
+      <a href="/" class={`${textClass} ${hoverClass} text-sm transition-colors`}>0.5</a>
+      <a href="/me" class={`${textClass} ${hoverClass} text-sm transition-colors`}>Me</a>
+      <a
+        href="https://mattyhutson.bandcamp.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class={`${textClass} ${hoverClass} text-sm transition-colors`}
+      >Bandcamp</a>
+    </nav>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="menu-toggle"
+      class={`md:hidden ${textClass} focus:outline-none`}
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+    >
+      <svg id="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile nav drawer -->
+  <nav
+    id="mobile-nav"
+    class={`hidden md:hidden ${bgClass} ${borderClass} px-6 pb-4`}
+  >
+    <div class="flex flex-col gap-4 pt-2">
+      <a href="/" class={`${textClass} ${hoverClass} text-sm transition-colors`}>0.5</a>
+      <a href="/me" class={`${textClass} ${hoverClass} text-sm transition-colors`}>Me</a>
+      <a
+        href="https://mattyhutson.bandcamp.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class={`${textClass} ${hoverClass} text-sm transition-colors`}
+      >Bandcamp</a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('mobile-nav');
+
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const isOpen = !nav.classList.contains('hidden');
+      if (isOpen) {
+        nav.classList.add('hidden');
+        toggle.setAttribute('aria-expanded', 'false');
+      } else {
+        nav.classList.remove('hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+</script>

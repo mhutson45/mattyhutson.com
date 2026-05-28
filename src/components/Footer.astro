@@ -1,0 +1,19 @@
+---
+import SocialIcons from './SocialIcons.astro';
+
+interface Props {
+  dark?: boolean;
+}
+const { dark = false } = Astro.props;
+
+const bgClass = dark ? 'bg-black' : 'bg-white';
+const textClass = dark ? 'text-white/50' : 'text-black/50';
+const borderClass = dark ? 'border-t border-white/10' : 'border-t border-black/10';
+---
+
+<footer class={`${bgClass} ${borderClass} mt-16`}>
+  <div class="max-w-4xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <SocialIcons dark={dark} />
+    <p class={`${textClass} text-sm`}>&copy; 2025 Matty Hutson</p>
+  </div>
+</footer>

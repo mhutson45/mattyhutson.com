@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import ReviewQuote from '../components/ReviewQuote.astro';
+
+---
+
+<Base
+  title="Me — About Matty Hutson"
+  description="Matty Hutson is a London-based musical comedian, songwriter and music producer."
+  dark={true}
+>
+  <div class="max-w-[800px] mx-auto px-6 py-16">
+
+    <!-- Intro -->
+    <p class="text-xl sm:text-2xl leading-relaxed mb-8 text-white/90">
+      Matty Hutson is a London-based musical comedian songwriter and music producer known for his engaging and memorable content. As a versatile creative professional, Matty offers many services to help elevate your projects.
+    </p>
+
+    <p class="mb-6 leading-relaxed text-white/80">
+      Matty's unique blend of musical talent and comedic skills can help elevate your projects. Whether you need catchy jingles, clever advertising songs, or consultation on musical comedy elements, as a versatile creative professional, I offer a range of services including <strong class="text-white">podcast jingles</strong>, <strong class="text-white">songwriting</strong>, <strong class="text-white">music production</strong>, <strong class="text-white">comedy songs</strong>, <strong class="text-white">musical comedy consulting</strong>, <strong class="text-white">solo show directing</strong>, and <strong class="text-white">advertising songs</strong>.
+    </p>
+
+    <p class="mb-10 leading-relaxed text-white/80">
+      Whether you need catchy tunes for your podcast, original songs for your project, or expert guidance on incorporating music into your comedy, I have the skills and experience to deliver exceptional results.
+    </p>
+
+    <!-- Photo -->
+    <img src="/images/matty-photo.jpg" alt="Matty Hutson" class="w-full rounded my-8" />
+
+    <!-- Achievements -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-medium tracking-wide mb-6 uppercase">Achievements</h2>
+      <ul class="list-disc ml-6 space-y-2 text-white/80 leading-relaxed">
+        <li>One of the British Comedy Guide best reviewed shows of the Edinburgh Fringe 2023</li>
+        <li>Musical guest on BBC Radio 4 The Now Show</li>
+        <li>Written theme tunes for BBC Radio 4 comedy shows and various popular comedy podcasts</li>
+        <li>Performed solo musical comedy show 'Don't Hold Back' for a run at the prestigious Soho Theatre (2024)</li>
+        <li>Finalist in the Leicester Square New Comedian of the Year (2021)</li>
+        <li>Three-time finalist in the Musical Comedy Awards</li>
+        <li>Debut Edinburgh Fringe show 'Don't Hold Back' was one of the 100 best-reviewed shows at the festival (2023)</li>
+      </ul>
+    </section>
+
+    <!-- Press & Reviews -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-medium tracking-wide mb-6 uppercase">Press &amp; Reviews</h2>
+
+      <ReviewQuote
+        quote="Hutson is sharp, eloquent, thoughtful and humble, absolutely destined for a big career."
+        stars="★★★★★"
+        source="Broadway World"
+      />
+
+      <ReviewQuote
+        quote="an outrageously talented and insightful performer"
+      />
+
+      <ReviewQuote
+        quote="Brilliant, bold and bulging with belly laughs."
+        stars="★★★★★"
+        source="Theatre Weekly"
+      />
+
+      <ReviewQuote
+        quote="A superb and fun show"
+        stars="★★★★★"
+        source="One4Review"
+      />
+
+      <ReviewQuote
+        quote="An incredible 60 minutes of musical (and non-musical!) comedy that will have you cracking up while also admiring Hutson's comedic and musical talents."
+        stars="★★★★★"
+        source="Little Lark of London"
+      />
+    </section>
+
+    <!-- Video clip -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-medium tracking-wide mb-6 uppercase">A clip of me on stage</h2>
+      <!-- Replace YOUTUBE_VIDEO_ID with your actual YouTube video ID -->
+      <div class="relative w-full aspect-video my-8">
+        <iframe
+          src="https://www.youtube.com/embed/YOUTUBE_VIDEO_ID"
+          title="Matty Hutson live on stage"
+          class="absolute inset-0 w-full h-full"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+
+
+  </div>
+</Base>

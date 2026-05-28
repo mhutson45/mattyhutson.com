@@ -1,0 +1,18 @@
+---
+interface Props {
+  quote: string;
+  stars?: string;
+  source?: string;
+}
+const { quote, stars, source } = Astro.props;
+---
+
+<blockquote class="border-l-4 border-[#F48847] pl-6 py-2 my-6">
+  {stars && (
+    <p class="text-[#F48847] text-lg mb-1">{stars}</p>
+  )}
+  <p class="text-white/90 italic text-lg leading-relaxed">&ldquo;{quote}&rdquo;</p>
+  {source && (
+    <cite class="text-white/50 text-sm not-italic mt-2 block">&mdash; {source}</cite>
+  )}
+</blockquote>

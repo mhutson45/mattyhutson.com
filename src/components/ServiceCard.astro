@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  pricing: string[];
+}
+const { title, description, pricing } = Astro.props;
+---
+
+<div class="border border-white/20 p-6 mb-8">
+  <h3 class="text-[#F48847] text-xl font-semibold mb-3">{title}</h3>
+  <p class="text-white/80 mb-4 leading-relaxed">{description}</p>
+  <ul class="list-disc ml-4 space-y-1">
+    {pricing.map((item) => (
+      <li class="text-white/70 text-sm">{item}</li>
+    ))}
+  </ul>
+</div>
